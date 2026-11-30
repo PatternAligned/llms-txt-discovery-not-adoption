@@ -1,0 +1,52 @@
+== 1. Verified llms.txt reads per site-day, 95% Poisson CI
+site	days	llms	per day	CI low	CI high	all verified	llms per 1000 verified
+leftymediaco.com	31	226	7.29	6.37	8.31	1510	149.7
+site-A	31	429	13.84	12.56	15.21	1790	239.7
+site-B	31	320	10.32	9.22	11.52	1174	272.6
+site-C	31	311	10.03	8.95	11.21	1365	227.8
+site-D	31	149	4.81	4.07	5.64	831	179.3
+site-E	10	116	11.60	9.59	13.91	530	218.9
+site-F	31	0	0.00	0.00	0.12	373	0.0
+
+== 2. Fisher exact, site-F vs pooled announced: llms 0/373 vs 1551/7200; two-sided p = 9.22e-39; announced-site rate = 21.5% of verified requests, expected reads at site-F if same rate = 80.4
+
+== 3. Verified reads: /llms.txt (root, exists on 7 sites) = 2; /ai/llms.txt (announced, 6 sites) = 1549
+
+== 4. ClaudeBot sequence: seconds from the nearest preceding robots.txt / sitemap fetch (same site) to each llms.txt fetch
+claudebot: 1131 llms reads | robots.txt within 60s before: 685 (61%), within 10min: 1039 (92%), median gap 8s | sitemap within 60s before: 152 (13%), within 10min: 514 (45%), median gap 3787s
+bingbot: 310 llms reads | robots.txt within 60s before: 25 (8%), within 10min: 32 (10%), median gap 52182s | sitemap within 60s before: 2 (1%), within 10min: 17 (5%), median gap 10683s
+gptbot: 106 llms reads | robots.txt within 60s before: 0 (0%), within 10min: 0 (0%), median gap NaNs | sitemap within 60s before: 1 (1%), within 10min: 22 (21%), median gap 10043s
+
+== 5. Daily verified llms.txt reads by bot (for the figure)
+day,claudebot,bingbot,gptbot,other
+2026-08-17,8,4,2,0
+2026-08-18,25,8,3,1
+2026-08-19,25,11,3,0
+2026-08-20,24,14,2,0
+2026-08-21,25,8,2,0
+2026-08-22,22,6,3,0
+2026-08-23,23,8,3,1
+2026-08-24,37,9,4,0
+2026-08-25,45,14,4,0
+2026-08-26,34,6,4,0
+2026-08-27,37,8,3,0
+2026-08-28,35,9,2,0
+2026-08-29,47,11,3,0
+2026-08-30,45,13,4,0
+2026-08-31,37,9,3,0
+2026-09-01,48,9,3,1
+2026-09-02,36,5,3,0
+2026-09-03,46,12,3,0
+2026-09-04,48,10,2,0
+2026-09-05,50,6,3,1
+2026-09-06,29,14,3,0
+2026-09-07,27,8,3,0
+2026-09-08,42,12,6,0
+2026-09-09,47,18,5,0
+2026-09-10,36,11,5,0
+2026-09-11,47,12,5,0
+2026-09-12,42,9,5,0
+2026-09-13,52,13,5,0
+2026-09-14,42,14,5,0
+2026-09-15,42,15,4,0
+2026-09-16,28,4,1,0

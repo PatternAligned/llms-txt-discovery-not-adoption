@@ -1,0 +1,24 @@
+window 2026-08-17 -> 2026-09-16
+site|bot	llms	pages	pages≤24h after llms	observed%	null%	lift
+site-E|bingbot	21	12	12	100%	27%	3.66
+site-E|claudebot	86	22	22	100%	29%	3.49
+site-E|gptbot	9	5	5	100%	26%	3.80
+site-C|applebot	1	9	0	0%	3%	0.00
+site-C|bingbot	35	32	28	88%	90%	0.97
+site-C|claudebot	250	18	0	0%	86%	0.00
+site-C|gptbot	24	14	14	100%	78%	1.29
+site-C|oai-searchbot	1	20	0	0%	3%	0.00
+leftymediaco.com|applebot	1	21	0	0%	3%	0.00
+leftymediaco.com|bingbot	65	151	146	97%	98%	0.98
+leftymediaco.com|claudebot	151	50	43	86%	49%	1.75
+leftymediaco.com|gptbot	9	39	33	85%	23%	3.69
+site-A|applebot	1	44	0	0%	3%	0.00
+site-A|bingbot	64	7	7	100%	95%	1.05
+site-A|claudebot	345	50	50	100%	98%	1.02
+site-A|gptbot	19	37	21	57%	62%	0.92
+site-B|bingbot	62	30	30	100%	95%	1.05
+site-B|claudebot	235	14	14	100%	73%	1.38
+site-B|gptbot	23	31	23	74%	75%	0.99
+site-D|bingbot	63	38	37	97%	96%	1.01
+site-D|claudebot	64	18	9	50%	17%	2.93
+site-D|gptbot	22	44	22	50%	71%	0.71

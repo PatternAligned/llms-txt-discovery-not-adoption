@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite the paper."
+title: "Discovery, not adoption: crawler retrieval of an llms.txt resource announced through robots.txt, across seven sites on one server, and what a server log can and cannot show"
+version: "1.2"
+date-released: 2026-10-03
+doi: 10.5281/zenodo.23128812
+license: CC-BY-4.0
+url: "https://leftymediaco.com/research/"
+authors:
+  - family-names: Hall
+    given-names: Nathan
+    orcid: "https://orcid.org/0009-0005-3040-9995"
+    affiliation: "Lefty Media Co"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22814843
+    description: "All versions (concept DOI)"

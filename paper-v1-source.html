@@ -1,0 +1,239 @@
+<html><head><meta charset="utf-8"><style>
+body{font-family:'Times New Roman',Times,serif;color:#000;font-size:11pt;line-height:1.45}
+h1{font-family:'Times New Roman',Times,serif;font-size:28pt;font-weight:normal;line-height:1.1;margin:0 0 6pt 0}
+h2{font-family:'Times New Roman',Times,serif;font-size:15pt;font-weight:normal;margin:26pt 0 6pt 0}
+h3{font-family:'Times New Roman',Times,serif;font-size:11.5pt;font-weight:bold;margin:16pt 0 4pt 0}
+p,li,td{font-family:'Times New Roman',Times,serif}p{margin:0 0 9pt 0}
+.eyebrow{font-family:Arial,Helvetica,sans-serif;font-size:8pt;letter-spacing:2pt;text-transform:uppercase;color:#555;margin-bottom:14pt}
+.by{font-size:10pt;color:#333;margin-bottom:18pt}
+.abstract{font-size:10.5pt;color:#222;border-left:1.5pt solid #000;padding-left:10pt;margin:14pt 0 20pt 0}
+.box{border:0.75pt solid #000;padding:8pt 10pt;margin:12pt 0 16pt 0;font-size:10.5pt}
+table{border-collapse:collapse;width:100%;margin:8pt 0 14pt 0;font-size:9.5pt}
+th{text-align:left;font-family:Arial,Helvetica,sans-serif;font-size:8pt;letter-spacing:1pt;text-transform:uppercase;border-bottom:0.75pt solid #000;padding:4pt 6pt}
+td{font-family:'Times New Roman',Times,serif;border-bottom:0.5pt solid #bbb;padding:4pt 6pt;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cap{font-size:9pt;color:#444;margin:-8pt 0 16pt 0}
+.big{font-size:13pt}
+.mono{font-family:Consolas,Menlo,monospace;font-size:9.5pt}
+ul{margin:0 0 9pt 0}li{margin-bottom:3pt}
+.src li{font-size:9.5pt}
+</style></head><body>
+
+<div class="eyebrow">&mdash;&mdash; Version 1 &middot; 2026-09-17 &middot; measurement note &middot; doi:10.5281/zenodo.22814844</div>
+<h1>Discovery, not adoption.</h1>
+<p class="big" style="color:#444;margin-bottom:14pt">Crawler retrieval of an llms.txt resource announced through robots.txt, across seven sites on one server, and what a server log can and cannot show.</p>
+<p class="by">Nathan Hall &middot; Lefty Media Co, Kansas City &middot; ORCID 0009-0005-3040-9995<br>
+Running title: Crawler retrieval of announced llms.txt resources<br>
+Data window 2026-08-17 to 2026-09-16 &middot; 7 sites &middot; 196 site-days &middot; 116,516 requests &middot; 7,573 verified or network-attributed crawler requests</p>
+
+<div class="abstract">
+<p><b>Abstract.</b> llms.txt is usually evaluated as an un-announced file placed at <span class="mono">/llms.txt</span>. I measured a different and narrower question: whether verified or network-attributed crawlers retrieve a Markdown resource when its URL is announced in robots.txt through a <span class="mono">Sitemap:</span> directive and in page-level HTML. Across six WordPress sites and 165 announced site-days, these crawlers requested <span class="mono">/ai/llms.txt</span> 1,549 times, 9.4 per site-day (95% interval 8.9 to 9.9). Ten un-referenced files in the same directory received zero requests across 60 file-months; one sibling referenced only by an HTML link tag received 13, all from OpenAI crawlers. The un-announced root <span class="mono">/llms.txt</span>, present on all seven sites, was requested twice. A seventh site with a root file only received 373 passing crawler requests and none for llms.txt. ClaudeBot accounted for 1,131 requests and retrieved the resource a median 8 seconds after its most recent same-site robots.txt request; it retrieved the site's XML sitemap, named in the same robots.txt, at the same rate. Because the referenced resource is Markdown rather than a conforming XML sitemap, this measures URL retrieval after robots.txt discovery, not support for llms.txt or valid sitemap parsing. These observations establish retrieval of an announced URL. They do not establish recognition of llms.txt, parsing, indexing, ranking, or use in AI-generated answers. Tell a crawler where a file is and it fetches the file. That is discovery, not adoption.</p>
+</div>
+
+<div class="box"><b>What this note does not show.</b> It does not show that llms.txt improves rankings, AI citations, inclusion in AI answers, training-set inclusion, retrieval quality, or business discovery. It shows only that certain crawlers, identified by source address, retrieved a URL that robots.txt and/or the HTML head announced, and did not retrieve the same kind of file when nothing announced it.</div>
+
+<h2>1. What has been measured, and what has not</h2>
+<p>llms.txt was proposed by Jeremy Howard of Answer.AI on 2024-09-03: a Markdown file at the site root that points a language model at the pages that matter. It has been published by organisations including Anthropic, Stripe, Cloudflare and Vercel on their documentation properties. Those deployments demonstrate publisher-side use, not stated crawler-side support; no crawler operator has announced that it reads the file.</p>
+<p>The log studies I identified all measure the conventional deployment, a file at the root that nothing points to:</p>
+<ul>
+<li><b>Google.</b> John Mueller of Google, 2025-06-17: "FWIW no AI system currently uses llms.txt." Gary Illyes at Search Central Live, July 2025: Google does not support it and has no plans to. Both statements are Google's; the first is phrased more broadly than Google's own systems, and I treat it as Google's view rather than an established fact about every operator.</li>
+<li><b>Ahrefs, 2026-06-15.</b> 137,210 domains, May 2026, their own web-analytics server logs. 28% of domains publish an llms.txt. 97% of those files receive zero requests. Of the requests that arrive, 96% are bots and 77% of those bots are not AI tools. The study measured <span class="mono">/llms.txt</span> at the domain root, returning 200, confirmed to be Markdown.</li>
+<li><b>Single-site log studies.</b> Saaslinks: 151 AI-crawler page fetches in 14 days, zero requests for llms.txt. Evil Martians measured two months of LLM traffic and reached the same shape.</li>
+</ul>
+<p>None of them measures a site that tells the crawler the file is there. That is a different measurement, and a narrower one: it can show whether a crawler fetches an announced URL. It cannot show what the crawler does with the bytes.</p>
+<p>The academic literature on AI crawlers is about consent, not discovery. Longpre et al. (2024) audited 14,000 domains and found robots.txt restrictions on AI crawlers rising fast through 2023 and 2024, and inconsistencies between what sites say in their terms and what they say in robots.txt. Later work looks at what content creators can do about crawlers they did not invite (Liu et al., 2024) and at which sites gate crawlers at all (Steinacker-Olsztyn et al., 2025). I have not found a paper that asks the inverse question: when a site wants to be fetched, what does the crawler fetch? This note is a small answer to that.</p>
+<p>There is a second reason to run this on my own servers. Most crawler counts in circulation are built from the User-Agent string, which anyone can type. In this fleet, 9.2% of requests that claimed an AI crawler's name did not pass identity checks, and in an earlier fleet-wide audit built on the plugin's own logger the figure was 46%. A number built from user-agents is a number about who claims to be visiting.</p>
+<p>This is an observational measurement note with embedded deployment controls, not a randomised trial of a standard and not an evaluation of AI-answer outcomes. The predictions in Section 5 were written and timestamped before the follow-up changes were made; the analysis in Section 3 was not preregistered. One more thing belongs here rather than at the end: I sell the service and build the plugin that creates the configuration measured below. Section 8 says so in full; read the results knowing it.</p>
+
+<h2>2. Method</h2>
+<h3>2.1 The sites</h3>
+<p>Seven WordPress sites on one VPS (Ubuntu 24.04, Nginx, PHP 8.3, managed through SpinupWP, Nginx directly internet-facing with no proxy or CDN in front), all owned or hosted by Lefty Media Co: a courier company, a construction company, a home-services company, a gym, a truck-accessory retailer, a ranch rental, and my own agency site. Client sites are lettered A to F with their industry; leftymediaco.com is mine and is named so the announcement mechanism can be checked directly. Six of the seven run the Nova Connect plugin, which writes a directory of AI-oriented files under <span class="mono">/ai/</span> (twelve per site: llms.txt, per-engine variants such as llms_claude.txt and llms_gpt.txt, and JSON files) and announces two of them. <span class="mono">/ai/llms.txt</span> is named two ways: a <span class="mono">Sitemap:</span> line in robots.txt, generated by the plugin, and a <span class="mono">&lt;link rel="ai-context"&gt;</span> tag in the HTML head of every page. <span class="mono">/ai/ai-schema.json</span> is named one way: a second <span class="mono">&lt;link rel="ai-context"&gt;</span> tag, and nothing in robots.txt. The other ten files are not named anywhere. robots.txt on these sites also names the site's XML sitemap index in a second <span class="mono">Sitemap:</span> line, which gives a conforming-sitemap baseline for the same directive. The seventh site, Site F (the ranch rental), is a new build that does not run the plugin. It has a root <span class="mono">/llms.txt</span> (created 2026-09-09) and nothing that points to it.</p>
+<p>The plugin deployment created an internal comparison that was not designed as an experiment but functions as one: twelve co-located files differing only in announcement status. Section 3.3 uses it.</p>
+
+<h3>2.2 The sensor</h3>
+<p>Nginx writes a second access log per site in JSON, alongside the standard one: timestamp, client IP, X-Forwarded-For, host, method, URI, status, bytes, request time, cache state, referer, user-agent, and a <span class="mono">probe</span> field. Every request I make myself carries an <span class="mono">X-Lefty-Probe</span> header that lands in that field, so my own verification traffic is tagged at the source and removed before anything is counted (295 rows removed here). Any address that has ever sent a tagged probe is treated as one of my machines, and untagged rows from it are excluded too (48 rows). Timestamps are logged in America/Chicago and converted to UTC for analysis; days are calendar days in America/Chicago.</p>
+<p>The sensor went live 2026-08-14 on two sites and 2026-08-17 on the rest. Log rotation was set to 30 days. By the time this data was copied off the server on 2026-09-16, the files for 8/14 through 8/16 had already been deleted. Those three days are gone. The window for this paper is 2026-08-17 to 2026-09-16, and rotation has since been extended to ten years.</p>
+
+<h3>2.3 Identity</h3>
+<p>A request is counted only if both halves hold: the user-agent names a known crawler <i>and</i> the source address belongs to that operator. Two confidence classes, kept separate throughout:</p>
+<ul>
+<li><b>Verified.</b> The address falls inside a range list the operator itself publishes: OpenAI (gptbot.json, searchbot.json, chatgpt-user.json), Google, Microsoft, Apple, Perplexity, DuckDuckGo. The snapshot was taken 2026-09-09 and every request in the window was classified against that one snapshot; the snapshot is refreshed weekly in production but was not replayed. All ranges are IPv4; no passing request in the window arrived over IPv6 or carried an X-Forwarded-For header.</li>
+<li><b>Network-attributed.</b> Anthropic publishes no range list as of 2026-09-09. ClaudeBot requests are attributed to Anthropic when the address falls in <span class="mono">216.73.216.0/22</span>, registered to AWS-ANTHROPIC in ARIN. This is stronger than a user-agent and weaker than an operator-published list, and ClaudeBot is most of this paper's count, so the class is marked &sect; wherever ClaudeBot appears.</li>
+</ul>
+<p>An address seen wearing more than one operator's name in the window is rejected outright. Operators with no published ranges and no attributable netblock (Meta, Common Crawl, ByteDance, You.com) are reported separately and never folded into the headline; unverifiable is not the same as fake. Appendix A gives the decision order. Table 0 is the ledger.</p>
+
+<h3>Table 0. Event ledger</h3>
+<table>
+<tr><th>Stage</th><th style="text-align:right">Requests</th></tr>
+<tr><td>All Nginx JSON log rows, seven sites, 2026-08-17 to 2026-09-16</td><td class="n">116,516</td></tr>
+<tr><td>Removed: own requests tagged with X-Lefty-Probe</td><td class="n">&minus;295</td></tr>
+<tr><td>Rows with no AI or search crawler name in the user-agent (not analysed further)</td><td class="n">107,885</td></tr>
+<tr><td>Rows that claimed an AI or search crawler name</td><td class="n">8,336</td></tr>
+<tr><td>&nbsp;&nbsp;Removed: untagged rows from addresses that have sent X-Lefty-Probe</td><td class="n">&minus;48</td></tr>
+<tr><td>&nbsp;&nbsp;Removed: address wore more than one operator's name (rotation)</td><td class="n">&minus;58</td></tr>
+<tr><td>&nbsp;&nbsp;Removed: address outside the operator's published range (range miss)</td><td class="n">&minus;57</td></tr>
+<tr><td>&nbsp;&nbsp;Set aside: operator publishes no checkable ranges (unverified, reported separately)</td><td class="n">&minus;600</td></tr>
+<tr><td><b>Passing: verified or network-attributed identity</b></td><td class="n"><b>7,573</b></td></tr>
+<tr><td>&nbsp;&nbsp;of which requests for probe paths (wp-login, .git, credentials), kept in Table 1 totals, excluded from every content column</td><td class="n">99</td></tr>
+<tr><td><b>Passing requests for a path that is exactly /ai/llms.txt or /llms.txt</b></td><td class="n"><b>1,551</b></td></tr>
+<tr><td>&nbsp;&nbsp;/ai/llms.txt (announced)</td><td class="n">1,549</td></tr>
+<tr><td>&nbsp;&nbsp;/llms.txt (root, un-announced)</td><td class="n">2</td></tr>
+</table>
+<p class="cap">The 48 + 58 + 57 rows rejected on identity include the 45 reported as probable spoof and 70 as confirmed malicious in the classifier's output; the split here is by reason rather than by verdict. 106 rotation rejections in the classifier's count include the 48 own-machine rows.</p>
+
+<h3>2.4 What counts as a fetch</h3>
+<p>A passing request whose request target, with the query component removed and lower-cased, is exactly <span class="mono">/ai/llms.txt</span> or <span class="mono">/llms.txt</span>. No case variant, query-string variant, HEAD request, redirect, or non-200 response occurred among passing requests, so the count is the same under the looser rule "path ends in llms.txt" (checked). Total: 1,551, of which 1,549 are the announced <span class="mono">/ai/llms.txt</span> and 2 are the root file. Those three numbers are used consistently below. Pages are requests for URLs in the site's own XML sitemap. robots.txt and XML sitemap fetches are counted on their own. Everything else (feeds, admin-ajax, assets) is plumbing.</p>
+
+<h3>2.5 What the crawler received</h3>
+<p>All 1,551 llms.txt fetches were GET requests that returned 200 with <span class="mono">Content-Type: text/plain</span>, no redirect, and no page-cache layer (the files are static). Each site's file had a single byte size for the full window, so every crawler received the same content on every fetch (leftymediaco.com has two sizes because its root and announced files differ). Every fetch transferred a constant, non-trivial byte count per site (for example 564 bytes on Site A, on all 428 of its fetches), consistent with the full compressed body rather than a headers-only abort; one fetch on leftymediaco.com came through uncompressed at the file's full size. Nothing in this data is a retry on an error, a redirect chain, a truncated transfer, or a cache revalidation. The plugin rewrites every file in <span class="mono">/ai/</span> once a day; contents were unchanged across the window.</p>
+
+<h3>2.6 Exposure and statistics</h3>
+<p>Exposure is counted in site-days: 196 in all (six sites for 31 days, Site E for 10 days after it moved to this server on 2026-09-08); 165 announced site-days (the six plugin sites). Fetch counts are treated as Poisson; per site-day rates carry exact (Garwood) 95% intervals. Those intervals describe count-rate uncertainty under a Poisson model. Crawlers run on their own schedules, so fetches are clustered in time and the intervals should not be read as uncertainty from independent site-level replication; with six announced sites there is no such replication to speak of. The pooled rate is not driven by Site E's short window: without Site E it is 9.2 per site-day (1,433 fetches over 155 site-days). For the sequence question I take every llms.txt fetch and measure the time since the same crawler's most recent robots.txt fetch and most recent XML-sitemap fetch on the same site. All of it is computed by the scripts in the deposit; nothing in the tables was computed by hand.</p>
+
+<h3>2.7 Which crawler is which</h3>
+<table>
+<tr><th>Bot</th><th>Operator-stated role</th><th>What a fetch cannot establish</th></tr>
+<tr><td>ClaudeBot &sect;</td><td>Anthropic's general web crawler</td><td>Inclusion in any training set or answer</td></tr>
+<tr><td>GPTBot</td><td>OpenAI's crawler for model development</td><td>Training inclusion, or any ChatGPT answer</td></tr>
+<tr><td>OAI-SearchBot</td><td>OpenAI's search-index crawler</td><td>Use in any ChatGPT search answer</td></tr>
+<tr><td>ChatGPT-User</td><td>OpenAI, fetches on behalf of a user's request</td><td>Index discovery or training use</td></tr>
+<tr><td>Bingbot</td><td>Microsoft's web-search crawler</td><td>Use by Bing, Copilot, or any downstream product</td></tr>
+<tr><td>Googlebot</td><td>Google's web-search crawler</td><td>Use in Google AI Overviews or Gemini</td></tr>
+<tr><td>PerplexityBot, Applebot, DuckDuckBot</td><td>Search-index crawlers</td><td>Anything beyond retrieval; PerplexityBot's 12 requests are too few to interpret</td></tr>
+</table>
+<p class="cap">Roles as described in each operator's public crawler documentation at the time of writing. The table is here so that no reader collapses these into "AI read the file."</p>
+
+<h2>3. Results</h2>
+<h3>Table 1. Crawler requests by bot, whole fleet, 196 site-days</h3>
+<table>
+<tr><th>Bot</th><th style="text-align:right">Total</th><th style="text-align:right">llms.txt</th><th style="text-align:right">robots.txt</th><th style="text-align:right">XML sitemap</th><th style="text-align:right">Pages</th><th style="text-align:right">Sites</th><th style="text-align:right">Distinct IPs</th></tr>
+<tr><td>ClaudeBot (Anthropic) &sect;</td><td class="n">3,599</td><td class="n"><b>1,131</b></td><td class="n">1,137</td><td class="n">1,136</td><td class="n">172</td><td class="n">6</td><td class="n">113</td></tr>
+<tr><td>Bingbot (Microsoft)</td><td class="n">1,047</td><td class="n">310</td><td class="n">136</td><td class="n">273</td><td class="n">300</td><td class="n">7</td><td class="n">229</td></tr>
+<tr><td>Googlebot</td><td class="n">939</td><td class="n"><b>0</b></td><td class="n">429</td><td class="n">4</td><td class="n">485</td><td class="n">7</td><td class="n">88</td></tr>
+<tr><td>GPTBot (OpenAI)</td><td class="n">826</td><td class="n">106</td><td class="n">0</td><td class="n">211</td><td class="n">216</td><td class="n">7</td><td class="n">61</td></tr>
+<tr><td>OAI-SearchBot (OpenAI)</td><td class="n">776</td><td class="n">1</td><td class="n">727</td><td class="n">0</td><td class="n">35</td><td class="n">7</td><td class="n">190</td></tr>
+<tr><td>Applebot</td><td class="n">207</td><td class="n">3</td><td class="n">83</td><td class="n">11</td><td class="n">86</td><td class="n">7</td><td class="n"></td></tr>
+<tr><td>ChatGPT-User (OpenAI)</td><td class="n">82</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">82</td><td class="n">4</td><td class="n">77</td></tr>
+<tr><td>DuckDuckBot</td><td class="n">36</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">36</td><td class="n">5</td><td class="n"></td></tr>
+<tr><td>PerplexityBot</td><td class="n">12</td><td class="n">0</td><td class="n">9</td><td class="n">0</td><td class="n">3</td><td class="n">3</td><td class="n">1</td></tr>
+</table>
+<p class="cap">&sect; network-attributed (ARIN netblock), see 2.3; every other row is verified against an operator-published range list. Totals include the 99 probe-path requests from passing addresses; content columns exclude them. GoogleOther (39), DuckAssistBot (9) and Googlebot-Image (1) omitted; none fetched llms.txt. Pages = URLs in the site's XML sitemap. The llms.txt column sums to 1,551.</p>
+
+<h3>Table 2. llms.txt fetches by site, with rates</h3>
+<table>
+<tr><th>Site</th><th>Announced?</th><th style="text-align:right">Days</th><th style="text-align:right">ClaudeBot &sect;</th><th style="text-align:right">Bingbot</th><th style="text-align:right">GPTBot</th><th style="text-align:right">Other</th><th style="text-align:right">Total</th><th style="text-align:right">Per day (95% CI)</th><th style="text-align:right">All passing</th></tr>
+<tr><td>Site A (home services)</td><td>yes</td><td class="n">31</td><td class="n">345</td><td class="n">64</td><td class="n">19</td><td class="n">1</td><td class="n">429</td><td class="n">13.8 (12.6 to 15.2)</td><td class="n">1,790</td></tr>
+<tr><td>Site B (construction)</td><td>yes</td><td class="n">31</td><td class="n">235</td><td class="n">62</td><td class="n">23</td><td class="n">0</td><td class="n">320</td><td class="n">10.3 (9.2 to 11.5)</td><td class="n">1,174</td></tr>
+<tr><td>Site C (truck accessories)</td><td>yes</td><td class="n">31</td><td class="n">250</td><td class="n">35</td><td class="n">24</td><td class="n">2</td><td class="n">311</td><td class="n">10.0 (9.0 to 11.2)</td><td class="n">1,365</td></tr>
+<tr><td>leftymediaco.com</td><td>yes</td><td class="n">31</td><td class="n">151</td><td class="n">65</td><td class="n">9</td><td class="n">1</td><td class="n">226</td><td class="n">7.3 (6.4 to 8.3)</td><td class="n">1,510</td></tr>
+<tr><td>Site D (gym)</td><td>yes</td><td class="n">31</td><td class="n">64</td><td class="n">63</td><td class="n">22</td><td class="n">0</td><td class="n">149</td><td class="n">4.8 (4.1 to 5.6)</td><td class="n">831</td></tr>
+<tr><td>Site E (courier) &Dagger;</td><td>yes</td><td class="n">10</td><td class="n">86</td><td class="n">21</td><td class="n">9</td><td class="n">0</td><td class="n">116</td><td class="n">11.6 (9.6 to 13.9)</td><td class="n">530</td></tr>
+<tr><td><b>Site F (ranch rental)</b></td><td><b>no</b></td><td class="n">31</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n"><b>0</b></td><td class="n"><b>0.0 (0 to 0.12)</b></td><td class="n">373</td></tr>
+<tr><td><b>Six announced sites</b></td><td></td><td class="n"><b>165</b></td><td class="n">1,131</td><td class="n">310</td><td class="n">106</td><td class="n">4</td><td class="n"><b>1,551</b></td><td class="n"><b>9.4 (8.9 to 9.9) &#42;</b></td><td class="n">7,200</td></tr>
+</table>
+<p class="cap">&Dagger; moved to this server 2026-09-08. Other = Applebot 3, OAI-SearchBot 1. Every fetch on the six announced sites was <span class="mono">/ai/llms.txt</span> except the two root-file fetches on leftymediaco.com, which are inside leftymediaco.com's 226. &#42; pooled rate uses the 1,549 announced-URL fetches over 165 site-days.</p>
+
+<h3>Figure 1. llms.txt fetches per day, whole fleet</h3>
+<p>{{FIG}}</p>
+<p class="cap">Three crawlers account for 1,547 of 1,551 fetches. ClaudeBot rose over the first week and then held near 40 a day; the dashed line marks Site E joining the server.</p>
+
+<h3>3.1 Googlebot fetches it zero times</h3>
+<p>939 verified Googlebot requests across seven sites in 31 days. Zero for any llms.txt. (Google-Extended, the token Google uses to govern AI training use, is a robots.txt product token, not a crawler; Google's fetches arrive as Googlebot, so any request wearing "Google-Extended" as a user-agent is by definition not from Google. None appeared in this window; in an earlier fleet audit every one that did was spoofed.) Mueller's statement holds in this environment, and the data is consistent with the part of the SEO industry that calls the file useless: it is not fetched by the crawler that feeds the search engine those vendors optimise for. Bingbot fetched the announced URL 310 times. Bingbot retrieval does not establish parsing or use by Bing Search, Copilot, or any downstream product.</p>
+
+<h3>3.2 The root file is not fetched; the announced file is</h3>
+<p>All seven sites serve a root <span class="mono">/llms.txt</span>. Across the fleet, passing crawlers fetched it twice in 31 days (GPTBot, both on leftymediaco.com). It was requested 567 times in total; the other 565 were unidentified user-agents, SEO tooling and scanners, which is the population Ahrefs found reading llms.txt at scale. The announced <span class="mono">/ai/llms.txt</span> was fetched 1,549 times on six sites, 9.4 per site-day (95% interval 8.9 to 9.9). Same month, same server, same crawlers, same file format.</p>
+
+<h3>3.3 Three conditions inside one directory</h3>
+<p>Every plugin site serves twelve files under <span class="mono">/ai/</span>: same directory, same server, same daily regeneration, same permissions, similar content, three different levels of announcement.</p>
+<table>
+<tr><th>Condition</th><th>Files</th><th style="text-align:right">ClaudeBot &sect;</th><th style="text-align:right">Bingbot</th><th style="text-align:right">GPTBot</th><th style="text-align:right">OAI-SearchBot</th></tr>
+<tr><td>Referenced nowhere</td><td><span class="mono">llms_claude.txt</span>, <span class="mono">llms_gpt.txt</span>, <span class="mono">llms_bing.txt</span>, <span class="mono">llms_perplexity.txt</span>, <span class="mono">copilot_llms.txt</span>, <span class="mono">claude.json</span>, <span class="mono">gpt.json</span>, <span class="mono">bing.json</span>, <span class="mono">copilot.json</span>, <span class="mono">perplexity.json</span> (10 per site, 60 fleet)</td><td class="n"><b>0</b></td><td class="n"><b>0</b></td><td class="n"><b>0</b></td><td class="n"><b>0</b></td></tr>
+<tr><td>HTML link tag only</td><td><span class="mono">ai-schema.json</span> (1 per site)</td><td class="n">0</td><td class="n">0</td><td class="n">12</td><td class="n">1</td></tr>
+<tr><td>HTML link tag + robots.txt <span class="mono">Sitemap:</span> line</td><td><span class="mono">llms.txt</span> (1 per site)</td><td class="n"><b>1,131</b></td><td class="n"><b>310</b></td><td class="n">104</td><td class="n">1</td></tr>
+</table>
+<p class="cap">Fetches over 165 announced site-days, six plugin sites pooled, passing identity only. The two root-file fetches (Table 2) are outside this directory and not shown.</p>
+<p><b>Observed.</b> Sixty un-referenced files got nothing. The link-only file got 13, all OpenAI. The file with the robots.txt line got 1,549.</p>
+<p><b>Narrow reading.</b> Crawlers are not probing the directory or guessing filenames. The word "llms" in a filename does not attract a fetch on its own; five of the sixty un-referenced files carry it. The two announcement mechanisms separate: the link tag alone produced no ClaudeBot or Bingbot fetches and a dozen GPTBot fetches, while adding the robots.txt line produced 1,131 and 310. For ClaudeBot the timing in 3.4 agrees. For Bingbot, whose timing was uninformative, it is the only evidence here that the robots.txt line is what it follows. For GPTBot the link tag appears to do some of the work and the robots.txt line, read for OpenAI by OAI-SearchBot, the rest. ClaudeBot fetched <span class="mono">/ai/llms.txt</span> 1,131 times and <span class="mono">/ai/llms_claude.txt</span>, a file named for it in the same folder, zero times.</p>
+<p><b>What this cannot tell us.</b> It cannot separate the filename from the announcement: the one file with the robots.txt line is also the one called llms.txt. Section 5's first item tests that, and is running.</p>
+
+<h3>3.4 ClaudeBot fetches it eight seconds after robots.txt, and fetches the XML sitemap the same way</h3>
+<p><b>Observed.</b> ClaudeBot's three counts are 1,131 llms.txt, 1,137 robots.txt, 1,136 XML sitemap, about six of each per site per day. robots.txt on these sites names two <span class="mono">Sitemap:</span> URLs, the XML sitemap index and <span class="mono">/ai/llms.txt</span>, and ClaudeBot fetched them at the same rate. Of its 1,131 llms.txt fetches, 685 (61%) came within 60 seconds of its most recent robots.txt fetch on the same site, and 1,039 (92%) within ten minutes; the median gap is 8 seconds. The XML sitemap is not the trigger: the median gap from the last sitemap fetch is 63 minutes, and only 13% of llms.txt fetches fall within a minute of one. Since ClaudeBot fetched only 172 pages in the month, it is not finding the file through the link tag in the page head either.</p>
+<p><b>Narrow reading.</b> In this deployment, ClaudeBot consistently retrieved both resources named by the <span class="mono">Sitemap:</span> directives: the conforming XML sitemap and the Markdown llms.txt resource, at the same rate and with the same timing after robots.txt. The parsimonious explanation is that ClaudeBot retrieves what a <span class="mono">Sitemap:</span> line names.</p>
+<p><b>What this cannot tell us.</b> The logs establish the fetch. They do not establish that ClaudeBot accepts the Markdown resource as a valid sitemap, recognises the filename, or interprets the contents as llms.txt. A hostile summary of this section would be "the author listed an arbitrary URL as a sitemap and reported that a crawler fetched the URL," and that summary is fair. The value is in the contrast with the un-announced files (3.3), in the equal treatment of a conforming and a non-conforming <span class="mono">Sitemap:</span> target, and in the two crawlers that behave differently.</p>
+<p><b>The other two.</b> GPTBot never fetched robots.txt at all in the window (OAI-SearchBot does that for OpenAI, 727 times), and its 106 llms.txt fetches follow neither robots nor sitemap fetches closely. Bingbot's 310 fetches are on their own schedule (median 14 hours from the last robots.txt fetch). Timing alone cannot say what those two follow. Section 3.3 already did, for Bingbot.</p>
+
+<h3>3.5 Site F, the weaker control</h3>
+<p>Site F is on the same server, the same Nginx, the same month. Root file only, created 2026-09-09, no robots.txt line, no link tag. Passing crawler traffic there was healthy: GPTBot 189 requests, OAI-SearchBot 76, Googlebot 62, Bingbot 43, 373 in all. llms.txt fetches by any of them: zero in 31 days; the one-sided 95% upper bound on its rate is 0.12 fetches per day. The observed split is incompatible with an equal fetch-share model across the seven sites (Fisher's exact test, p &lt; 10<sup>&minus;30</sup>), but that calculation is descriptive only and does not identify an effect of announcement, because Site F was not randomised and differs structurally from the plugin sites.</p>
+<p>It differs in more than the announcement: it does not run the plugin, so it also lacks the <span class="mono">/ai/</span> directory; it is a newer site with less content; and ClaudeBot, the crawler that does most of the fetching elsewhere, never visited it in 31 days. Any of those could contribute. It is reported because it reproduces the Ahrefs result on my own hardware: an un-announced root file on a healthily crawled site gets nothing. Section 3.3 carries the paper; Site F does not need to.</p>
+
+<h3>3.6 Explanations, and what the data says about each</h3>
+<table>
+<tr><th>Explanation</th><th>What the logs support</th><th>What they do not establish</th></tr>
+<tr><td>Generic retrieval of any URL named in a <span class="mono">Sitemap:</span> line</td><td>Strongly, for ClaudeBot: timing, and equal rates for the conforming XML sitemap and the Markdown resource</td><td>Whether the response is parsed as a sitemap, or whether a non-text-plain target would be treated the same</td></tr>
+<tr><td>Special treatment of a file named llms.txt</td><td>Not supported: five un-announced files with "llms" in the name got zero fetches</td><td>Whether an announced file with a different name would be fetched the same (Section 5, running)</td></tr>
+<tr><td>Discovery through the HTML <span class="mono">&lt;link rel="ai-context"&gt;</span> tag</td><td>For GPTBot only, weakly: the link-only file got 12 GPTBot fetches. Zero for ClaudeBot and Bingbot (3.3)</td><td>Why GPTBot fetches the robots-listed file eight times more often than the link-only one</td></tr>
+<tr><td>Downstream use in indexing, ranking, or answers</td><td>Nothing</td><td>Not tested; a fetch log cannot test it</td></tr>
+</table>
+
+<h3>3.7 Two things I expected and did not find</h3>
+<ul>
+<li><b>Throttling.</b> One request in 116,516 returned 429. On a client site hosted elsewhere (Pressable) I have previously measured ClaudeBot being rate-limited at the edge and reading no content as a result. On this server no crawler is throttled, so that confound is absent.</li>
+<li><b>File fetches leading to page fetches.</b> I tested whether a bot's page fetches cluster in the 24 hours after one of its llms.txt fetches, against the fraction of the month those 24-hour windows cover. For ClaudeBot the windows cover 73 to 98% of the month, so the test cannot say anything. Where the null is low (Site E, GPTBot on leftymediaco.com) page fetches are about 3.5 times more likely inside a window than outside, on small counts. I do not claim causation from that.</li>
+</ul>
+
+<h2>4. What would make this wrong</h2>
+<ul>
+<li><b>ClaudeBot is network-attributed, not verified.</b> If Anthropic crawls from addresses outside 216.73.216.0/22, I undercount it; if the netblock also carries non-crawler Anthropic traffic wearing the ClaudeBot string, I overcount. The counts should be read as attribution to a netblock, and the class is marked in every table.</li>
+<li><b>A stale range snapshot.</b> Every request was classified against the 2026-09-09 snapshot. If an operator moved to new addresses inside the window, its genuine requests would fall to "range miss" and the count would drop. Every range miss in the fleet has so far been a credential scanner, but this is the failure that would look like a finding.</li>
+<li><b>Site F is confounded</b> (Section 3.5). The paper's claim rests on Section 3.3 and does not need it.</li>
+<li><b>One month, one server, seven small-business sites, one plugin.</b> This is a worked example, not a survey. Ahrefs has the survey. What this has that Ahrefs cannot is three announcement conditions inside one directory, a conforming-sitemap baseline for the same directive, and the sequence timing, on identical infrastructure.</li>
+<li><b>The three lost days.</b> 8/14 to 8/16 were deleted by log rotation before the copy was taken. Nothing in this paper depends on them, but it is why the window starts on the 17th.</li>
+</ul>
+
+<h2>5. What is running, and what to run next</h2>
+<ul>
+<li><b>Does the filename matter once a file is announced?</b> <i>Running since 2026-09-16 23:46 UTC.</i> On leftymediaco.com only, a byte-identical copy of the file is served at <span class="mono">/ai-control/context.txt</span> and a second <span class="mono">Sitemap:</span> line names it. Nothing else changed. Prediction, written and timestamped before the change: ClaudeBot fetches both at the same rate within 7 days, to within the Poisson interval. If it fetches only llms.txt, the filename has an effect and Section 3.3's narrow reading is too narrow. Read date 2026-09-24 (ClaudeBot), 2026-10-01 (Bingbot).</li>
+<li><b>Announce the root file on Site F.</b> <i>Running since 2026-09-16 23:47 UTC.</i> One <span class="mono">Sitemap:</span> line naming the existing root <span class="mono">/llms.txt</span>, nothing else. Prediction: ClaudeBot's fetches on Site F go from zero to about 6 a day within 7 days of its next robots.txt read; Bingbot's from zero to about 2 a day within 14. If they stay at zero while robots.txt is being read, the robots.txt line is not the mechanism for ClaudeBot and Section 3.3 is wrong. Same read dates.</li>
+<li><b>Separate the robots.txt line from the link tag for GPTBot.</b> Section 3.3 already does it for ClaudeBot and Bingbot. For GPTBot, on two matched announced sites, remove the link tag on one and the robots.txt line on the other for 30 days. I have not done this because the sites belong to clients; an operator with sites of their own could. The full design a larger operator should run is a small factorial: robots.txt line (yes/no) by link tag (yes/no) by target (conforming XML sitemap / Markdown llms.txt / identical Markdown under a neutral name / plain-text non-sitemap), rotated across sites or periods. The question it answers is whether a crawler retrieves every <span class="mono">Sitemap:</span> target regardless of media type, body validity, or filename.</li>
+<li><b>Content, not fetches.</b> The commercial question is whether what the file says changes what an assistant answers. That needs the fetch data here joined to answer data collected separately (per-engine recognition and pick-rate sweeps), with the file's contents as the treatment. Preregister it first.</li>
+</ul>
+
+<h2>6. Conclusion</h2>
+<p>Across six sites and 165 announced site-days, several verified or network-attributed crawlers repeatedly retrieved a Markdown resource at <span class="mono">/ai/llms.txt</span> when that URL was declared in robots.txt through a <span class="mono">Sitemap:</span> directive; un-referenced sibling resources in the same directory received no fetches, and the un-announced root file received two across seven sites. On these servers, placing a URL where crawler discovery mechanisms already look was followed by repeated retrieval of that URL, and placing the same kind of file where they do not look was followed by nothing. The observations do not show that any crawler recognised the resource as llms.txt, parsed it as intended, used its contents in an index, or changed an AI-generated answer because of it. The next step, already running, separates the filename from the announcement; the one after that separates the announcement mechanisms and the target format with conforming and non-conforming sitemap controls.</p>
+
+<h2>7. Reproducing this</h2>
+<p>The full Nginx JSON logs for all seven sites (116,516 rows) are held in a local evidence vault with a SHA-256 manifest of every file. They are not published: they contain the IP addresses of ordinary human visitors. The Zenodo deposit carries what can be checked without them: the 8,336 rows that claimed an AI or search crawler identity, each with its verdict and the reason; the analysis scripts and their verbatim output, including the statistics and the figure; the preregistration file for Section 5 with its timestamps; a data dictionary listing every retained field; and the manifest, so the published rows can be shown to come from the files that were analysed. Client domains are replaced by their letters in the deposit as they are here. Verdicts come from the same code the production dashboard uses (<span class="mono">lib/bot-classifier.js</span>, <span class="mono">scripts/filter-classify.mjs --rows</span>, commit 3d7ebb5), so the paper counts exactly what a client's report would count.</p>
+
+<h2>8. Declarations</h2>
+<p><b>Competing interests.</b> I own Lefty Media Co, which sells AI-discoverability services to small businesses and builds the Nova Connect plugin that places and announces the llms.txt file measured here. A finding that the announced file is fetched is commercially convenient for me. That is why the identity classes, the exclusions, the controls' weaknesses, the deposit, and the falsifiable predictions in Section 5 are all stated: a reader should be able to check every number without taking my word for anything, and the paper claims retrieval only.</p>
+<p><b>Data and code.</b> Deposit accompanies this note on Zenodo at doi:10.5281/zenodo.22814844; contents listed in Section 7. Licence CC BY 4.0. The raw server logs are retained by the author and are not published.</p>
+<p><b>Privacy.</b> The deposit excludes ordinary visitor IP addresses. It retains limited crawler-request metadata needed for verification and reproducibility, including source addresses associated with documented crawler infrastructure. I assessed this as low-risk operational data; readers should consult the deposited data dictionary and the privacy rules that apply to them before reuse.</p>
+
+<h2>Appendix A. Identity decision order</h2>
+<ol>
+<li>Read the crawler name from the user-agent (longest match against a fixed list; "claude-searchbot" before "claudebot", "googlebot-image" before "googlebot"). No match: not an AI or search crawler, excluded from every count in this paper.</li>
+<li>If the source address has sent more than one operator's name in the window, reject as rotation, regardless of any range.</li>
+<li>If the operator publishes an address list (OpenAI, Google, Microsoft, Apple, Perplexity, DuckDuckGo), test the address against the 2026-09-09 snapshot. Inside: <b>verified</b>. Outside: range miss, excluded, reported as such so a stale snapshot is visible rather than silent.</li>
+<li>If the operator publishes no list but has an attributable netblock (Anthropic, ARIN AWS-ANTHROPIC 216.73.216.0/22): inside, <b>network-attributed</b>, marked &sect; wherever it appears. Outside: excluded.</li>
+<li>If the operator publishes nothing checkable (Meta, Common Crawl, ByteDance, You.com): forward-confirmed reverse DNS is attempted against the operator's documented hostname suffixes; a match is treated as verified, otherwise <b>unverified</b>, reported separately, never in the headline.</li>
+<li>Any request that passed 3 to 5 but asked for a probe path stays in Table 1's total and is excluded from every content column; a genuine crawler asking for credentials is still not a fetch of the site.</li>
+<li>Any request from an address that has ever sent an <span class="mono">X-Lefty-Probe</span> header is mine and excluded.</li>
+</ol>
+<p>For Google and Microsoft, the published JSON range files are the operators' current verification method; forward-confirmed reverse DNS is their older guidance and remains valid. This paper uses the range files for those two and reverse DNS only where no list exists. All published ranges in the snapshot are IPv4 and no passing request arrived over IPv6, so IPv6 handling did not arise.</p>
+
+<h2>Sources</h2>
+<ul class="src">
+<li>Howard, J. (2024-09-03). The /llms.txt file. Answer.AI. https://llmstxt.org</li>
+<li>Longpre, S., Mahari, R., Lee, A., et al. (2024). Consent in Crisis: The Rapid Decline of the AI Data Commons. Advances in Neural Information Processing Systems 37. arXiv:2407.14933. https://arxiv.org/abs/2407.14933</li>
+<li>Liu, E., Luo, E., Shan, S., Voelker, G. M., Zhao, B. Y., Savage, S. (2024). Somesite I Used To Crawl: Awareness, Agency and Efficacy in Protecting Content Creators From AI Crawlers. arXiv:2411.15091. https://arxiv.org/abs/2411.15091</li>
+<li>Steinacker-Olsztyn, N., Gosain, D., Dao, H. (2025). Is Misinformation More Open? A Study of robots.txt Gatekeeping on the Web. arXiv:2510.10315. https://arxiv.org/abs/2510.10315</li>
+<li>Linehan, L., Guan, X. (2026-06-15). We analyzed 137K sites: 97% of llms.txt files never get read. Ahrefs. https://ahrefs.com/blog/llmstxt-study/</li>
+<li>Mueller, J. (2025-06-17). "FWIW no AI system currently uses llms.txt." Bluesky. https://bsky.app/profile/johnmu.com/post/3lrshm4gggs2v ; reported at https://www.seroundtable.com/google-ai-llms-txt-39607.html</li>
+<li>Google Search Central. Overview of Google crawlers and fetchers; Google-Extended is a product token with no separate user-agent. https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers</li>
+<li>Cloudflare Radar. AI bot and crawler traffic share, March 2025 to March 2026. https://radar.cloudflare.com/bots</li>
+<li>Saaslinks. We serve an llms.txt. AI crawlers hit our pages 151 times in 14 days and never once asked for it. https://saaslinks.net/blog/llms-txt-server-log-study</li>
+<li>Evil Martians. Which AI actually reads your site? Two months of LLM traffic, measured. https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured</li>
+<li>Operator address lists: OpenAI https://openai.com/gptbot.json, /searchbot.json, /chatgpt-user.json; Google https://developers.google.com/static/crawling/ipranges/; Microsoft https://www.bing.com/toolbox/bingbot.json. Anthropic: none published as of 2026-09-09; ARIN registration for 216.73.216.0/22 (AWS-ANTHROPIC).</li>
+<li>Hall, N. (2026-08-26). Detecting undisclosed model changes from local session logs. Zenodo. https://doi.org/10.5281/zenodo.22117618 (the prior note; same evidence-packet method)</li>
+</ul>
+</body></html>

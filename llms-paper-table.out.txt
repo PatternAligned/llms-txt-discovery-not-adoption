@@ -1,0 +1,107 @@
+ROWS 116221 | VERIFIED 7573 | window 2026-09-07 -> 2026-09-16
+
+== A. VERIFIED hits by operator/bot x what they read (fleet)
+bot	total	llms.txt	ai-file	robots	sitemap	page	plumbing	sites	llms/page
+claudebot	3599	1131	0	1137	1136	172	23	6	6.58
+bingbot	1047	310	0	136	273	300	28	7	1.03
+googlebot	939	0	0	429	4	485	21	7	0.00
+gptbot	826	106	12	0	211	216	281	7	0.49
+oai-searchbot	776	1	1	727	0	35	12	7	0.03
+applebot	207	3	0	83	11	86	24	7	0.03
+chatgpt-user	82	0	0	0	0	82	0	4	0.00
+googleother	39	0	0	8	0	26	5	7	0.00
+duckduckbot	36	0	0	0	0	36	0	5	0.00
+perplexitybot	12	0	0	9	0	3	0	3	0.00
+duckassistbot	9	0	0	9	0	0	0	4	0.00
+googlebot-image	1	0	0	0	0	1	0	1	0.00
+
+== B. llms.txt VERIFIED reads by site x bot
+site	claudebot	bingbot	gptbot	applebot	oai-searchbot	total	first	last	distinct paths
+site-E	86	21	9	0	0	116	2026-09-07	2026-09-16	/ai/llms.txt
+site-C	250	35	24	1	1	311	2026-08-17	2026-09-16	/ai/llms.txt
+leftymediaco.com	151	65	9	1	0	226	2026-08-17	2026-09-16	/ai/llms.txt /llms.txt
+site-A	345	64	19	1	0	429	2026-08-17	2026-09-16	/ai/llms.txt
+site-F	0	0	0	0	0	0	-	-	
+site-B	235	62	23	0	0	320	2026-08-18	2026-09-16	/ai/llms.txt
+site-D	64	63	22	0	0	149	2026-08-17	2026-09-16	/ai/llms.txt
+
+== C. llms.txt path variants (fleet, verified)
+1549 /ai/llms.txt
+2 /llms.txt
+
+== D. status codes on VERIFIED AI rows, by site (429 = throttled at edge)
+site-E {"200":510,"301":20} | ops: {"openai":109,"anthropic":282,"google":67,"microsoft":61,"apple":6,"duckduckgo":5}
+site-C {"200":1326,"301":27,"404":9,"500":3} | ops: {"anthropic":776,"openai":310,"google":152,"microsoft":84,"duckduckgo":13,"perplexity":5,"apple":25}
+leftymediaco.com {"200":1429,"301":63,"403":3,"404":6,"405":1,"500":8} | ops: {"openai":253,"microsoft":335,"google":321,"apple":67,"anthropic":516,"perplexity":2,"duckduckgo":16}
+site-A {"200":1682,"301":70,"400":1,"404":37} | ops: {"anthropic":1088,"microsoft":199,"openai":271,"apple":87,"google":137,"perplexity":5,"duckduckgo":3}
+site-F {"200":331,"301":39,"404":3} | ops: {"openai":265,"google":64,"microsoft":43,"apple":1}
+site-B {"200":1132,"301":19,"400":1,"403":1,"404":21} | ops: {"google":113,"openai":220,"microsoft":110,"apple":7,"anthropic":724}
+site-D {"200":791,"301":33,"404":7} | ops: {"openai":256,"microsoft":215,"google":125,"duckduckgo":8,"apple":14,"anthropic":213}
+
+== E. cache state on VERIFIED llms.txt reads (the PHP hook could only see BYPASS/MISS)
+{"(none)":1551}
+
+== F. per-day VERIFIED llms.txt reads, fleet, by bot
+day	claudebot	bingbot	gptbot	applebot	oai-searchbot
+2026-08-17	8	4	2	0	0
+2026-08-18	25	8	3	1	0
+2026-08-19	25	11	3	0	0
+2026-08-20	24	14	2	0	0
+2026-08-21	25	8	2	0	0
+2026-08-22	22	6	3	0	0
+2026-08-23	23	8	3	1	0
+2026-08-24	37	9	4	0	0
+2026-08-25	45	14	4	0	0
+2026-08-26	34	6	4	0	0
+2026-08-27	37	8	3	0	0
+2026-08-28	35	9	2	0	0
+2026-08-29	47	11	3	0	0
+2026-08-30	45	13	4	0	0
+2026-08-31	37	9	3	0	0
+2026-09-01	48	9	3	1	0
+2026-09-02	36	5	3	0	0
+2026-09-03	46	12	3	0	0
+2026-09-04	48	10	2	0	0
+2026-09-05	50	6	3	0	1
+2026-09-06	29	14	3	0	0
+2026-09-07	27	8	3	0	0
+2026-09-08	42	12	6	0	0
+2026-09-09	47	18	5	0	0
+2026-09-10	36	11	5	0	0
+2026-09-11	47	12	5	0	0
+2026-09-12	42	9	5	0	0
+2026-09-13	52	13	5	0	0
+2026-09-14	42	14	5	0	0
+2026-09-15	42	15	4	0	0
+2026-09-16	28	4	1	0	0
+
+== G. does an llms.txt read precede page reads? per (site,bot): pages in 24h AFTER a llms read vs 24h BEFORE
+site|bot	llms reads	pages -24h	pages +24h	pages total
+site-E|claudebot	86	230	150	22
+site-E|gptbot	9	5	5	5
+site-E|bingbot	21	25	25	12
+site-C|claudebot	250	162	0	18
+site-C|oai-searchbot	1	3	0	20
+site-C|gptbot	24	14	14	14
+site-C|bingbot	35	38	33	32
+site-C|applebot	1	0	0	9
+leftymediaco.com|gptbot	9	46	53	39
+leftymediaco.com|bingbot	65	315	307	151
+leftymediaco.com|applebot	1	0	0	21
+leftymediaco.com|claudebot	151	444	477	50
+site-A|claudebot	345	595	582	50
+site-A|bingbot	64	15	15	7
+site-A|applebot	1	0	0	44
+site-A|gptbot	19	36	21	37
+site-B|bingbot	62	61	62	30
+site-B|gptbot	23	24	23	31
+site-B|claudebot	235	168	161	14
+site-D|bingbot	63	77	75	38
+site-D|gptbot	22	27	22	44
+site-D|claudebot	64	224	9	18
+
+== H. site-E cutover (first day with >20 verified rows)
+2026-09-08 61
+
+== I. NOT counted (fleet): verdict x reason
+{"OURS-UNTAGGED / gptbot":22,"OURS-UNTAGGED / oai-searchbot":2,"OURS-UNTAGGED / chatgpt-user":1,"OURS-UNTAGGED / claudebot":7,"OURS-UNTAGGED / perplexitybot":2,"OURS-UNTAGGED / googlebot":2,"OURS-UNTAGGED / bingbot":1,"OURS-UNTAGGED / applebot":1,"UNVERIFIED / meta-externalagent":297,"PROBABLE-SPOOF / claude-user":22,"UNVERIFIED / bytespider":194,"UNVERIFIED / ccbot":94,"OURS-UNTAGGED / claude-user":4,"OURS-UNTAGGED / meta-externalagent":6,"PROBABLE-SPOOF / storebot-google":2,"UNVERIFIED / youbot":15,"PROBABLE-SPOOF / googlebot":18,"PROBABLE-SPOOF / chatgpt-user":2,"CONFIRMED-MALICIOUS / claude-user":13,"CONFIRMED-MALICIOUS / perplexitybot":6,"CONFIRMED-MALICIOUS / gptbot":1,"CONFIRMED-MALICIOUS / claude-searchbot":4,"CONFIRMED-MALICIOUS / claudebot":6,"CONFIRMED-MALICIOUS / bytespider":2,"CONFIRMED-MALICIOUS / googlebot":5,"CONFIRMED-MALICIOUS / perplexity-user":4,"CONFIRMED-MALICIOUS / applebot":5,"CONFIRMED-MALICIOUS / meta-externalagent":1,"CONFIRMED-MALICIOUS / duckassistbot":4,"CONFIRMED-MALICIOUS / chatgpt-user":5,"CONFIRMED-MALICIOUS / oai-searchbot":1,"CONFIRMED-MALICIOUS / youbot":4,"CONFIRMED-MALICIOUS / ccbot":1,"CONFIRMED-MALICIOUS / amazonbot":6,"CONFIRMED-MALICIOUS / cohere-ai":2,"PROBABLE-SPOOF / bingbot":1}

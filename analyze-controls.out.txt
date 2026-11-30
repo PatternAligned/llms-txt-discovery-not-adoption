@@ -1,0 +1,164 @@
+
+==============================================================================
+LEFTYMEDIACO.COM — filename control (/ai-control/context.txt vs /ai/llms.txt)
+==============================================================================
+total rows 60879, VERIFIED 2893
+
+-- /ai/llms.txt -- VERIFIED total 387
+   claudebot        276  days=[2026-08-24..2026-10-03]  distinct-days=27  ips=27
+   bingbot          99  days=[2026-08-17..2026-10-03]  distinct-days=46  ips=73
+   gptbot           10  days=[2026-08-28..2026-10-03]  distinct-days=10  ips=5
+   googlebot        0
+   oai-searchbot    1  days=[2026-10-02..2026-10-02]  distinct-days=1  ips=1
+   chatgpt-user     0
+   perplexitybot    0
+
+-- /ai-control/context.txt -- VERIFIED total 128
+   claudebot        126  days=[2026-09-20..2026-10-03]  distinct-days=13  ips=11
+   bingbot          0
+   gptbot           2  days=[2026-10-01..2026-10-02]  distinct-days=2  ips=1
+   googlebot        0
+   oai-searchbot    0
+   chatgpt-user     0
+   perplexitybot    0
+
+-- /robots.txt -- VERIFIED total 813
+   claudebot        280  days=[2026-08-23..2026-10-03]  distinct-days=28  ips=28
+   bingbot          43  days=[2026-08-17..2026-10-03]  distinct-days=29  ips=9
+   gptbot           0
+   googlebot        171  days=[2026-08-17..2026-10-03]  distinct-days=45  ips=22
+   oai-searchbot    272  days=[2026-08-17..2026-10-03]  distinct-days=47  ips=76
+   chatgpt-user     8  days=[2026-09-26..2026-09-26]  distinct-days=1  ips=5
+   perplexitybot    2  days=[2026-08-24..2026-08-25]  distinct-days=2  ips=1
+
+--- FILENAME CONTROL: per-day series, ClaudeBot & Bingbot, both paths ---
+day	claude_llms	claude_ctx	bing_llms	bing_ctx
+2026-08-17	0	0	1	0
+2026-08-18	0	0	1	0
+2026-08-19	0	0	3	0
+2026-08-20	0	0	2	0
+2026-08-21	0	0	2	0
+2026-08-22	0	0	1	0
+2026-08-23	0	0	2	0
+2026-08-24	12	0	3	0
+2026-08-25	12	0	3	0
+2026-08-26	0	0	1	0
+2026-08-27	0	0	2	0
+2026-08-28	0	0	2	0
+2026-08-29	11	0	2	0
+2026-08-30	11	0	4	0
+2026-08-31	12	0	2	0
+2026-09-01	12	0	2	0
+2026-09-02	12	0	1	0
+2026-09-03	12	0	2	0
+2026-09-04	12	0	4	0
+2026-09-05	12	0	1	0
+2026-09-06	12	0	3	0
+2026-09-07	2	0	2	0
+2026-09-08	9	0	2	0
+2026-09-09	10	0	3	0
+2026-09-10	0	0	2	0
+2026-09-11	0	0	2	0
+2026-09-12	0	0	2	0
+2026-09-13	0	0	2	0
+2026-09-14	0	0	3	0
+2026-09-15	0	0	2	0
+2026-09-16	0	0	2	0
+2026-09-17	0	0	2	0
+2026-09-18	0	0	3	0
+2026-09-19	0	0	2	0
+2026-09-20	7	7	1	0
+2026-09-21	12	12	2	0
+2026-09-22	12	12	2	0
+2026-09-23	12	13	4	0
+2026-09-25	3	4	1	0
+2026-09-26	11	11	2	0
+2026-09-27	12	12	2	0
+2026-09-28	12	12	2	0
+2026-09-29	13	13	4	0
+2026-09-30	12	12	2	0
+2026-10-01	9	8	0	0
+2026-10-02	3	3	2	0
+2026-10-03	7	7	2	0
+
+ClaudeBot, 7-day window [2026-09-17T23:47:00.000Z .. 2026-09-24T23:47:00.000Z), 1 site-day-block (1 site x 7 days):
+  llms.txt fetches = 43  (rate/day 6.14, 95% Poisson CI on COUNT [31.12, 57.92])
+  context.txt fetches = 44
+  VERDICT (filename control, ClaudeBot, prereg day 9/24): context.txt count 44 IS within llms.txt's 95% Poisson CI [31.12, 57.92] -> SUPPORTED
+
+Bingbot, 14-day window [2026-09-17T23:47:00.000Z .. 2026-10-01T23:47:00.000Z):
+  llms.txt fetches = 27  (rate/day 1.93, 95% Poisson CI on COUNT [17.79, 39.28])
+  context.txt fetches = 0
+  VERDICT (filename control, Bingbot, prereg day 10/1): context.txt count 0 is NOT within llms.txt's 95% Poisson CI [17.79, 39.28] -> FALSIFIED (stayed at zero)
+
+--- FULL WINDOW TO DATE (apply -> now), both paths, all bots ---
+  /ai/llms.txt               claudebot  125
+  /ai/llms.txt               bingbot    31
+  /ai/llms.txt               gptbot     2
+  /ai-control/context.txt    claudebot  126
+  /ai-control/context.txt    bingbot    0
+  /ai-control/context.txt    gptbot     2
+
+==============================================================================
+site-F.COM — announcement control (/llms.txt via new Sitemap: line)
+==============================================================================
+total rows 35992, VERIFIED 970
+
+-- /llms.txt -- VERIFIED total 104
+   claudebot        104  days=[2026-09-23..2026-10-03]  distinct-days=11  ips=8
+   bingbot          0
+   gptbot           0
+   googlebot        0
+   oai-searchbot    0
+
+-- /robots.txt -- VERIFIED total 349
+   claudebot        106  days=[2026-09-23..2026-10-03]  distinct-days=11  ips=8
+   bingbot          28  days=[2026-08-20..2026-10-03]  distinct-days=25  ips=5
+   gptbot           0
+   googlebot        78  days=[2026-08-17..2026-10-02]  distinct-days=37  ips=12
+   oai-searchbot    134  days=[2026-08-17..2026-10-03]  distinct-days=48  ips=26
+
+--- ANNOUNCEMENT CONTROL: robots.txt reads and llms.txt reads, per day ---
+
+claudebot: robots.txt verified fetches after apply = 106
+   first robots.txt read: 2026-09-23T21:33:41-05:00
+   all robots.txt read days: 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-01, 2026-10-02, 2026-10-03
+claudebot: llms.txt verified fetches after apply = 104
+   first llms.txt read: 2026-09-23T23:20:21-05:00
+   per-day counts:
+     2026-09-23  1
+     2026-09-24  10
+     2026-09-25  3
+     2026-09-26  14
+     2026-09-27  11
+     2026-09-28  13
+     2026-09-29  10
+     2026-09-30  12
+     2026-10-01  13
+     2026-10-02  12
+     2026-10-03  5
+
+   VERDICT (claudebot, prereg 7-day window from first robots.txt read 2026-09-23T21:33:41-05:00):
+   llms.txt fetches in window = 73 over 7 days = 10.43/day (predicted: 0 -> ~6/day)
+   -> fetches moved off zero (10.43/day vs predicted ~6/day) -> SUPPORTED direction
+
+bingbot: robots.txt verified fetches after apply = 14
+   first robots.txt read: 2026-09-19T07:20:10-05:00
+   all robots.txt read days: 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-29, 2026-10-01, 2026-10-02, 2026-10-03
+bingbot: llms.txt verified fetches after apply = 0
+
+   VERDICT (bingbot, prereg 14-day window from first robots.txt read 2026-09-19T07:20:10-05:00):
+   llms.txt fetches in window = 0 over 14 days = 0.00/day (predicted: 0 -> ~2/day)
+   -> KILL CONDITION MET for bingbot: robots.txt was read, llms.txt fetches stayed at 0. The robots.txt line is not the mechanism for this bot.
+
+--- site-F full window to date, both paths, all bots ---
+  /llms.txt      claudebot      104
+  /llms.txt      bingbot        0
+  /llms.txt      gptbot         0
+  /llms.txt      googlebot      0
+  /llms.txt      oai-searchbot  0
+  /robots.txt    claudebot      106
+  /robots.txt    bingbot        14
+  /robots.txt    gptbot         0
+  /robots.txt    googlebot      29
+  /robots.txt    oai-searchbot  56

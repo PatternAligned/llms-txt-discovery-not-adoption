@@ -1,0 +1,31 @@
+raw rows: 116516   classified rows: 116221
+join: unmatched 0, same-key-different-referer collisions 0
+(both must be 0 for the table below to be trustworthy)
+
+PATH / VERDICT                      total  empty ref  NON-EMPTY
+/ai/llms.txt  NOT-AI                 1133       1113         20
+      referer: "https://leftymediaco.com/" × 8
+      referer: "http://www.google.com/url?url=leftymediaco.com&yahoo.com" × 6
+      referer: "https://Site-E/" × 5
+      referer: "https://www.google.com/" × 1
+/ai/llms.txt  OURS-UNTAGGED             1          1          0
+/ai/llms.txt  UNVERIFIED                8          8          0
+/ai/llms.txt  VERIFIED               1549       1548          1
+      referer: "https://Site-C/" × 1
+/llms.txt  NOT-AI                     561        493         68
+      referer: "https://leftymediaco.com" × 30
+      referer: "https://leftymediaco.com/" × 9
+      referer: "http://Site-C/llms.txt" × 4
+      referer: "http://leftymediaco.com/llms.txt" × 4
+      referer: "http://Site-A/llms.txt" × 4
+      referer: "http://Site-B/llms.txt" × 4
+      referer: "http://Site-D/llms.txt" × 4
+      referer: "https://leftymediaco.com/wp-admin/tools.php?page=redirection.php" × 3
+      referer: "http://Site-F/llms.txt" × 3
+      referer: "http://Site-E/llms.txt" × 1
+      referer: "https://leftymediaco.com/privacy-policy/" × 1
+      referer: "https://leftymediaco.com/ai.json" × 1
+/llms.txt  OURS-UNTAGGED                1          1          0
+/llms.txt  UNVERIFIED                   3          3          0
+/llms.txt  VERIFIED                     2          0          2
+      referer: "https://leftymediaco.com/" × 2
